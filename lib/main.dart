@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart' show AppBar, BuildContext, Center, Colors, MaterialApp, Scaffold, StatelessWidget, Text, ThemeData, Widget, runApp;
 
-void main() {
+Future<void> main() async {
   runApp(MyApp());
 }
 
