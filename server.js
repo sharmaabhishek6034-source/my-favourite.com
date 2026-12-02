@@ -3,7 +3,8 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
-
+app.use(express.static('public'));
+app.get('/', (req, res) => {res.sendFile(__dirname + '/public/index.html');});
 app.post('/api/auth', (req, res) => {
   const { user, role, action } = req.body;
 
@@ -18,6 +19,7 @@ app.post('/api/auth', (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
+
+console.log(`Server running on http://localhost:${PORT}`);
 });
