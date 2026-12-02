@@ -1,0 +1,20 @@
+const express = require('express');
+const app = express();
+const PORT = 3000;
+app.use(express.json());
+app.post('/api/auth', (req, res) => {
+const {user, role, action} = req.body;
+console.log(Processing ${action} for ${user} with role: ${role});
+if (action === 'register') {
+res.json({ message: "पंजीकरण सफल रहा! अब आप लॉगिन कर सकते हैं।"});
+} else {
+if (role === 'admin') {
+res.json({ message: "एडमिन पैनल में आपका स्वागत है।"});
+} else {
+res.json({ message: "सिस्टम में क्लॉक-इन दर्ज हो गया है।"});
+}
+}
+});
+app.listen(PORT, () => {
+console.log(Server running on http://localhost:${PORT});
+});
