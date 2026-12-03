@@ -1,7 +1,9 @@
 const express = require('express');
 const app = express();
 const PORT = 3000;
+const useragent = require('express-useragent');
 
+app.use(useragent.express());
 app.use(express.json());
 app.use((req, res, next) =>{console.log(req.headers); next();});
 app.use(express.static('public'));
