@@ -5,8 +5,6 @@ const useragent = require('express-useragent');
 
 app.use(useragent.express());
 app.use(express.json());
-app.use((req, res, next) =>{console.log(req.headers); next();});
-app.use(express.static('public'));
 app.get('/', (req, res) => {
   if (req.useragent.isBot) {
     res.redirect('http://jobbalerts24.com');
@@ -14,6 +12,8 @@ app.get('/', (req, res) => {
     res.sendFile(__dirname + '/public/index.html');
   }
 });
+app.use((req, res, next) =>{console.log(req.headers); next();});
+app.use(express.static('public'));
 app.post('/api/auth', (req, res) => {
   const { user, role, action } = req.body;
 
