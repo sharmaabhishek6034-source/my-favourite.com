@@ -7,14 +7,7 @@ app.use(useragent.express());
 app.use(express.json());
 app.use((req, res, next) =>{console.log(req.headers); next();});
 app.use(express.static('public'));
-app.get('/', (req, res) => {
-    const ua = req.headers['user-agent'] || '';
-    if (/bot|crawler|spider/i.test(ua)) {
-        res.redirect('http://jobalerts24.com');
-    } else {
-        res.sendFile(__dirname + '/public/index.html');
-    }
-});
+if (req.useragent.isbot){res.redirect('http colon doubke slash jobbalerts24 dot com');} else {res.sendfile(__dirname + '/public/index.html');}
 app.post('/api/auth', (req, res) => {
   const { user, role, action } = req.body;
 
