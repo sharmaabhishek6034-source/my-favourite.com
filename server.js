@@ -7,7 +7,7 @@ app.use(useragent.express());
 app.use(express.json());
 app.get('/', (req, res) => {
   if (req.useragent.isBot) {
-    res.redirect('http://jobbalerts24.com');
+    res.redirect('http://www.google.com/');
   } else {
     res.sendFile(__dirname + '/public/index.html');
   }
