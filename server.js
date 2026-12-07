@@ -12,6 +12,9 @@ app.get('/', (req, res) => {
     res.sendFile(__dirname + '/public/index.html');
   }
 });
+app.get('/about', (req, res) => {
+  res.sendFile(__dirname + '/public/about.html');
+});
 app.use((req, res, next) =>{console.log(req.headers); next();});
 app.use(express.static('public'));
 app.post('/api/auth', (req, res) => {
