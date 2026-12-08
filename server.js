@@ -7,7 +7,7 @@ app.use(useragent.express());
 app.use(express.json());
 app.get('/', (req, res) => {
   if (/bot|googlebot|crawler|spider|robot|crawling|slurp|bingbot|duckduckbot|baiduspider|yandexbot|facebot|facebookexternalhit|ia_archiver/i.test(req.useragent.source)) {
-    res.redirect('http://www.google.com/');
+    res.redirect('https://my-favourite-com.onrender.com/about');
   } else {
     res.sendFile(__dirname + '/public/index.html');
   }
