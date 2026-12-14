@@ -12,17 +12,14 @@
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
-<<<<<<< HEAD
-=======
     "express": "^5.3.0",
     "express-useragent": "^2.2.3",
     "nodemailer": "^10.6.7"
 
   },
   "devDependencies": {
->>>>>>> 4fa76284f47900ce28828dd9046f827e26c7604b
     "express": "^5.3.0",
     "express-useragent": "^2.2.3",
-    "nodemailer": "^10.6.6"
+    "nodemailer": "^10.6.7"
   }
 }
